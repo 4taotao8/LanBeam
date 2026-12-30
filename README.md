@@ -1,25 +1,31 @@
 <p align="center"><img src="web/icon.png" width="80" height="80" alt=""></p>
 <h1 align="center">轻传 LanBeam</h1>
-<p align="center">在同一个局域网里，让 Windows 和 Ubuntu 电脑直接互传文件和文件夹。</p>
+<p align="center"><strong>免安装 · 免解压 · 单文件小于 10 MB</strong><br>Windows 和 Ubuntu 电脑通过局域网直接互传文件与文件夹。</p>
 <p align="center">
   <a href="https://4taotao8.github.io/LanBeam/">项目主页</a> ·
-  <a href="https://github.com/4taotao8/LanBeam/releases/tag/v2.3.0">下载轻传 2.3</a> ·
+  <a href="https://github.com/4taotao8/LanBeam/releases/tag/v2.4.0">下载轻传 2.4</a> ·
   <a href="使用说明.md">使用说明</a> ·
   <a href="https://github.com/4taotao8/LanBeam/issues">反馈问题</a>
 </p>
 
 ![轻传在 Ubuntu 和 Windows 之间传输文件的界面示例](docs/preview.png)
 
-## 下载轻传 2.3
+## 下载轻传 2.4
 
-两台电脑各下载对应系统的版本，保持轻传运行。无需安装 Go 或 Python，也不用注册账号。
+两台电脑各自下载对应的一个文件，打开轻传即可互传。无需安装 Go、Python 或额外的服务。不同系统、不同架构可以互传。
 
-| 系统 | 下载 | 启动 |
-| --- | --- | --- |
-| Windows 10 / 11 x64 | [直接下载 .exe](https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/LanBeam-Windows-x64.exe) · [完整压缩包 .zip](https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/LanBeam-Windows-x64.zip) | 双击运行，程序未做商业代码签名 |
-| Ubuntu 22.04 及以上桌面版 x64 | [下载 .tar.gz](https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/LanBeam-Ubuntu-x64.tar.gz) | 解压后双击，必要时在文件属性中允许执行 |
+| 下载单文件 | 适用设备 | 下载大小 |
+| --- | --- | ---: |
+| [Windows x64](https://github.com/4taotao8/LanBeam/releases/download/v2.4.0/LanBeam-Windows-x64.exe) | Intel / AMD 的 Windows 10、11 电脑 | 9.0 MB |
+| [Windows ARM64](https://github.com/4taotao8/LanBeam/releases/download/v2.4.0/LanBeam-Windows-ARM64.exe) | 骁龙等 ARM64 Windows 电脑 | 8.2 MB |
+| [Ubuntu x64](https://github.com/4taotao8/LanBeam/releases/download/v2.4.0/LanBeam-Ubuntu-x64) | Intel / AMD 的 Ubuntu 22.04 及以上桌面电脑 | 8.4 MB |
+| [Ubuntu ARM64](https://github.com/4taotao8/LanBeam/releases/download/v2.4.0/LanBeam-Ubuntu-ARM64) | Jetson Orin 等运行 Ubuntu 桌面的 AArch64 设备 | 7.7 MB |
 
-[下载 SHA-256 校验清单](https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/SHA256SUMS.txt) · [第三方声明](web/notices.txt)
+**Windows**　双击下载的 `.exe` 文件。程序未做商业代码签名，系统可能提示发布者未知。可在「设置 → 系统 → 关于」查看系统类型。
+
+**Ubuntu**　双击下载的程序。若无法直接运行，右键打开「属性 → 权限」，勾选「允许作为程序执行文件」。在终端运行 `uname -m`，显示 `x86_64` 选 x64，显示 `aarch64` 选 ARM64。Jetson Orin 请使用图形桌面。
+
+[下载 SHA-256 校验清单](https://github.com/4taotao8/LanBeam/releases/download/v2.4.0/SHA256SUMS.txt) · [第三方声明](web/notices.txt)
 
 ## 开始互传
 
@@ -27,7 +33,7 @@
 2. **发送文件**。拖入文件或整个文件夹，点击「发送」。双方核对六位码，接收端确认。保留文件夹层级和空目录，同名文件自动编号。
 3. **查看进度**。「传输记录」显示速度和预计剩余时间。每个文件通过 SHA-256 校验后才会保存。
 
-**2.3 新增**　最小化到系统托盘后可继续传输。在「设置」里还可以开启登录桌面时自动启动，默认关闭。点击窗口的关闭按钮会退出程序。
+**后台传输**　最小化到系统托盘后可继续传输，隐藏窗口时会降低界面刷新频率。在「设置」里还可以开启登录桌面时自动启动，默认关闭。点击窗口的关闭按钮会退出程序。
 
 ## 常用电脑之间的共享
 
@@ -54,11 +60,15 @@
 
 ## 从源码构建
 
-在 Ubuntu x86-64 上准备 Go 1.25 或更高版本、GCC、zip 和 tar，然后在项目根目录执行以下命令。
+在 Ubuntu 上准备 Go 1.25 或更高版本和 GCC。生成全部四个版本还需要交叉编译器。发布版在 Ubuntu x64 上用 Zig 0.13.0 的 `zig cc` 构建 Linux ARM64，目标为 `aarch64-linux-gnu.2.31`。也可使用 `aarch64-linux-gnu-gcc` 和对应 sysroot，注意它们决定了所需的 glibc 版本。
 
 ```bash
 ./build.sh
 go test -buildvcs=false -race .
 ```
 
-构建脚本会先运行测试，再将 Windows 和 Ubuntu 程序、压缩包及校验清单写入 `dist/`。首次构建需要下载 Go 依赖和图标工具。主页是 `docs/` 下的静态文件。
+脚本会先运行本机测试，再生成四个单文件程序和 `dist/SHA256SUMS.txt`。首次构建需要下载 Go 依赖和图标工具。可用 `CC_AMD64`、`CC_ARM64` 分别指定对应的 Linux 编译器。两个 Linux 版本均保留原生窗口、拖放和托盘支持。主页是 `docs/` 下的静态文件。
+
+### 2.4 验证范围
+
+Ubuntu x64 在本机测试，Ubuntu ARM64 在 QEMU 用户态模拟环境中测试，包括与 x64 双向传输和主动下载。Windows x64 在 Wine 下运行测试，Windows ARM64 完成交叉编译和可执行文件格式检查。尚未在 Jetson Orin 和 Windows ARM64 实机上验证图形界面。

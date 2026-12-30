@@ -358,6 +358,7 @@ type snapshot struct {
 	DropError  string                   `json:"dropError,omitempty"`
 	preferences
 	OS        string     `json:"os"`
+	Arch      string     `json:"arch"`
 	Addresses []string   `json:"addresses"`
 	Discovery bool       `json:"discovery"`
 	Peers     []peer     `json:"peers"`
@@ -371,7 +372,7 @@ func (a *app) snapshot() snapshot { return a.snapshotSince(nil) }
 func (a *app) snapshotSince(known map[string]int) snapshot {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	s := snapshot{TrayReady: a.trayReady.Load(), Trusted: a.trusted, MyID: a.id, Drops: a.drops, DropError: a.dropError, preferences: a.prefs, OS: runtime.GOOS, Discovery: a.discovery, Addresses: []string{}, Peers: []peer{}, Jobs: []transfer{}}
+	s := snapshot{TrayReady: a.trayReady.Load(), Trusted: a.trusted, MyID: a.id, Drops: a.drops, DropError: a.dropError, preferences: a.prefs, OS: runtime.GOOS, Arch: runtime.GOARCH, Discovery: a.discovery, Addresses: []string{}, Peers: []peer{}, Jobs: []transfer{}}
 	if a.pairing != nil {
 		view := *a.pairing
 		s.Pair = &view

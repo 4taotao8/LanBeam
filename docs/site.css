@@ -33,28 +33,31 @@ nav, footer .wrap { gap: clamp(20px, 2.7vw, 46px); height: 80px; font-size: 15px
   border-bottom: 1px solid var(--line);
 }
 .split { display: grid; align-items: center; }
-.hero .split { grid-template-columns: 42% 54%; column-gap: 4%; padding: clamp(64px, 7vw, 98px) 0 clamp(60px, 6vw, 86px); }
+.hero .split { grid-template-columns: 42% 54%; column-gap: 4%; padding: clamp(54px, 5vw, 76px) 0; }
 .version { width: fit-content; display: flex; align-items: center; gap: 9px; color: #33588a; font-size: 14px; }
 .version span { background: #e1edff; color: #2154d8; line-height: 24px; font-size: 13px; padding: 0 9px; border-radius: 6px; font-weight: 700; }
 .version b { font: 22px/1 Arial, sans-serif; color: #517fc1; }
-h1 { font-size: clamp(48px, 5.1vw, 72px); line-height: 1.22; letter-spacing: -.05em; margin: 22px 0; font-weight: 820; }
+h1 { font-size: clamp(48px, 4.7vw, 66px); line-height: 1.22; letter-spacing: -.05em; margin: 18px 0; font-weight: 820; }
 h1 em { font-style: normal; color: var(--blue); }
 .intro p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.9; color: var(--text); }
-.downloads { display: flex; gap: 14px; margin: 34px 0 22px; }
+.downloads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 17px; }
 .downloads a {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 15px 18px; font-size: 18px; font-weight: 650; line-height: 1.25; border-radius: 14px; font-family: "Segoe UI", Arial, sans-serif;
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  padding: 15px; font-size: clamp(15px, 1.3vw, 18px); font-weight: 650; line-height: 1.25; border-radius: 14px; font-family: "Segoe UI", Arial, sans-serif;
   background: #fff; border: 1px solid #d4e1f5; color: var(--ink);
   box-shadow: 0 4px 8px #173e7710; transition: transform .18s, box-shadow .18s;
 }
+.downloads span { white-space: nowrap; }
+.downloads svg:last-child { margin-left: auto; flex-shrink: 0; }
 .downloads a:hover { transform: translateY(-2px); box-shadow: 0 9px 24px #174da429; }
 .downloads small { display: block; font-size: 12px; font-weight: 450; margin-top: 5px; white-space: nowrap; color: var(--text); }
 .downloads .win { color: #fff; border-color: var(--blue); background: var(--blue); box-shadow: 0 7px 18px #1d53dc32; }
 .downloads .win:hover { background: #174bd3; }
 .win small { color: #f1f6ff; }
-.os { width: 28px; height: 28px; }
-.ubuntu .os { width: 33px; height: 33px; }
-.more { gap: 16px; font-size: 14px; color: #485f81; }
+.os { width: 25px; height: 25px; flex-shrink: 0; }
+.ubuntu .os { width: 30px; height: 30px; }
+.intro .launch { font-size: 14px; line-height: 1.7; }
+.more { gap: 12px; margin-top: 14px; flex-wrap: wrap; font-size: 14px; color: #485f81; }
 .more i { border-left: 1px solid #c7d4e5; height: 13px; }
 .hero figure { position: relative; }
 .flight { position: absolute; width: 103%; top: -14%; left: -6%; }
@@ -103,11 +106,11 @@ footer .brand { font-size: 19px; }
 @media (max-width: 1230px) {
   .hero .split { grid-template-columns: 46% 51%; column-gap: 3%; }
   .downloads { gap: 10px; }
-  .downloads a { gap: 10px; padding: 14px; }
+  .downloads a { gap: 8px; padding: 14px 11px; }
   .desktop { display: none; }
   .guide, .faq { padding: 65px 0; }
 }
-@media (min-width: 961px) and (max-width: 1090px) {
+@media (min-width: 961px) and (max-width: 1160px) {
   .downloads a { gap: 9px; padding: 14px 12px; font-size: 16px; }
   .downloads svg:last-child { display: none; }
 }
@@ -117,8 +120,8 @@ footer .brand { font-size: 19px; }
   .version { margin: auto; }
   h1 { font-size: clamp(50px, 7.5vw, 63px); }
   .desktop { display: initial; }
-  .more, .downloads { justify-content: center; }
-  .downloads a { padding: 14px 18px; gap: 14px; }
+  .more { justify-content: center; }
+  .downloads a { padding: 14px; gap: 9px; font-size: 16px; }
   .hero figure { width: min(100%, 650px); margin: auto; }
   .flight { top: -11%; left: -4%; }
   .features { padding: 50px 0; }
@@ -140,15 +143,17 @@ footer .brand { font-size: 19px; }
   .repo svg:last-child { display: none; }
   .hero .split { gap: 46px; padding: 42px 0; }
   h1 { font-size: clamp(40px, 11vw, 56px); margin: 16px 0; }
-  .intro p { font-size: 15px; line-height: 1.85; max-width: 365px; }
+  .intro { width: 100%; max-width: 460px; }
+  .intro p { font-size: 15px; line-height: 1.85; }
+  .intro .launch { font-size: 13px; }
   .desktop { display: none; }
   .downloads { margin: 25px 0 17px; gap: 10px; }
-  .downloads a { padding: 13px 11px; font-size: 16px; gap: 8px; text-align: left; flex: 1; justify-content: center; }
+  .downloads a { padding: 14px 6px; font-size: clamp(13px, 3.7vw, 16px); gap: 6px; justify-content: center; border-radius: 12px; }
   .downloads small { font-size: 11px; }
   .downloads svg:last-child { display: none; }
   .os { width: 22px; height: 22px; }
   .ubuntu .os { width: 27px; height: 27px; }
-  .more, .version { font-size: 13px; }
+  .more, .version { font-size: 13px; gap: 8px; }
   .screen { border-radius: 10px; }
   .features { grid-template-columns: 1fr; gap: 30px; padding: 42px 0; }
   article, article:first-child { position: relative; padding: 0 0 0 48px; }
@@ -164,8 +169,13 @@ footer .brand { font-size: 19px; }
 }
 @media (max-width: 375px) {
   nav .brand span { display: none; }
-  .downloads a { padding: 12px 4px; gap: 6px; }
+  .downloads a { padding: 12px 3px; gap: 4px; }
+  .more { gap: 5px; font-size: 12px; }
+  .os, .ubuntu .os { width: 18px; height: 18px; }
   .downloads small { font-size: 10px; }
+}
+@media (max-width: 349px) {
+  .downloads .os { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth; }

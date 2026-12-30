@@ -296,10 +296,15 @@ async function update() {
     if (++failures >= 3) setStatus(false, "服务已断开，请重新打开轻传");
   } finally {
     refreshing = false;
-    timer = setTimeout(update, again ? 0 : state?.jobs.some((t) => !terminal(t)) ? 360 : 800);
+    // File transfer continues in Go while the window is in the tray.
+    const delay = document.hidden ? 5000 : state?.jobs.some((t) => !terminal(t)) ? 360 : 800;
+    timer = setTimeout(update, again ? 0 : delay);
     again = false;
   }
 }
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) update();
+});
 function setFilter(value) {
   filter = value;
   $("tabs")
@@ -334,6 +339,9 @@ $("toTray").onclick = async () => {
 let prefRequest = 0;
 async function preferences() {
   if (!state) return;
+  const os = state.os === "windows" ? "Windows" : "Linux";
+  const arch = state.arch === "arm64" ? "ARM64" : "x64";
+  $("platform").textContent = " · " + os + " " + arch;
   $("rename").value = state.name;
   $("dir").value = state.folder;
   const request = ++prefRequest;
