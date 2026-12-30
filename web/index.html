@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>轻传 · LanBeam</title>
+    <link rel="icon" href="/icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+    <script defer src="/trust.js"></script>
+    <script defer src="/download.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img src="/icon.svg" alt="" width="36" height="36" />轻传<span>LanBeam</span>
+        </div>
+        <div class="spacer"></div>
+        <div class="status" id="status"><i></i><span>连接中</span></div>
+        <div class="split"></div>
+        <button id="trusted" class="light" title="信任设备">
+          <i data-icon="shield"></i><span>信任设备</span>
+        </button>
+        <button id="open" class="light" title="打开接收文件夹">
+          <i data-icon="folder"></i><span>接收文件夹</span>
+        </button>
+        <button id="toTray" class="square" title="最小化到系统托盘" aria-label="最小化到系统托盘" hidden>
+          <i data-icon="tray"></i>
+        </button>
+        <button id="settings" class="square" title="设置" aria-label="设置">
+          <i data-icon="settings"></i>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside class="card devices">
+        <div class="heading">
+          <h2>附近设备</h2>
+          <span class="count" id="count">0</span>
+          <div class="spacer"></div>
+          <button class="square small" id="refresh" aria-label="刷新设备" title="刷新设备">
+            <i data-icon="refresh"></i>
+          </button>
+        </div>
+        <div id="peers"></div>
+        <div class="search" id="search">
+          <img src="/radar.svg" width="174" height="142" alt="" />
+          <strong id="searchTitle">正在搜索附近设备</strong>
+          <p id="searchTip">请在另一台电脑上打开轻传<br />并连接到同一局域网</p>
+        </div>
+        <button class="manual" id="manual"><i data-icon="plus"></i>手动添加设备</button>
+        <div class="self">
+          <div class="self-title">
+            <i data-icon="monitor"></i>本机设备<button
+              class="square small"
+              id="edit"
+              title="编辑本机信息"
+              aria-label="编辑本机信息"
+            >
+              <i data-icon="edit"></i>
+            </button>
+          </div>
+          <strong id="myname">…</strong>
+          <div id="addresses"></div>
+        </div>
+      </aside>
+      <section class="card compose">
+        <div class="heading">
+          <h2>发送文件</h2>
+          <span id="target"></span>
+          <div class="spacer"></div>
+          <span class="subtle lock" id="lock"><i data-icon="shield"></i>加密传输</span>
+          <button class="text" id="askPair" hidden><i data-icon="shield"></i>配对设备</button>
+          <span id="directFlag" hidden><i data-icon="shield"></i>可直接发送</span>
+        </div>
+        <input type="file" id="picker" multiple hidden />
+        <div id="drop">
+          <img src="/folder.svg" class="folder-art" alt="" width="203" height="106" />
+          <strong>拖放文件或文件夹到这里</strong>
+          <div class="row">
+            <button class="primary" id="pick"><i data-icon="plus"></i>选择文件</button>
+            <button class="secondary" id="pickFolder"><i data-icon="folder"></i>选择文件夹</button>
+          </div>
+        </div>
+        <div id="selection" hidden>
+          <div id="staged"></div>
+          <div id="selectionBar">
+            <button class="text" id="more"><i data-icon="plus"></i>文件</button>
+            <button id="moreFolder" class="text"><i data-icon="folder"></i>文件夹</button>
+            <button class="text quiet" id="reset">清空</button>
+            <div class="spacer"></div>
+            <span id="total"></span>
+            <button class="primary" id="send"><i data-icon="send"></i><span>发送</span></button>
+          </div>
+        </div>
+      </section>
+      <section class="card collect">
+        <div class="collect-copy">
+          <h2>接收文件</h2>
+          <div class="subtle ellipsis" id="receiveHint">选择已配对的设备，下载对方共享的文件</div>
+        </div>
+        <button id="getFiles" class="primary" disabled><i data-icon="download"></i>从对方下载</button>
+      </section>
+      <section class="card history">
+        <div class="heading">
+          <h2>传输记录</h2>
+          <div class="spacer"></div>
+          <div class="tabs" id="tabs">
+            <button data-filter="all" class="chosen">全部</button>
+            <button data-filter="send">发送</button>
+            <button data-filter="receive">接收</button>
+          </div>
+          <button
+            class="square small"
+            id="clear"
+            aria-label="清空已结束的记录"
+            title="清空已结束的记录"
+            disabled
+          >
+            <i data-icon="trash"></i>
+          </button>
+        </div>
+        <div id="jobs"></div>
+        <div class="empty" id="empty">
+          <div class="empty-icon"><i data-icon="swap"></i></div>
+          <p>暂无传输记录</p>
+        </div>
+      </section>
+    </main>
+    <dialog id="prefs">
+      <form id="savePrefs">
+        <div class="heading">
+          <h2>设置</h2>
+          <button type="button" class="square" data-close aria-label="关闭">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <label for="rename">本机设备名称</label>
+        <input id="rename" required maxlength="40" autocomplete="off" />
+        <label for="dir">接收文件夹</label>
+        <div class="row">
+          <input id="dir" required autocomplete="off" /><button
+            class="secondary"
+            id="browse"
+            type="button"
+          >
+            浏览
+          </button>
+        </div>
+        <p class="note">同名文件会自动编号。修改目录后，新请求将使用这个文件夹。</p>
+        <label class="startup-row" for="startup">
+          <span>开机自动启动</span>
+          <input type="checkbox" role="switch" id="startup" aria-describedby="startupHelp" disabled />
+        </label>
+        <p class="note" id="startupHelp">登录当前账户后自动运行轻传，托盘可用时最小化启动。</p>
+        <div class="credits">
+          <details id="credits">
+            <summary>轻传 2.3 · 查看第三方许可</summary>
+            <pre></pre>
+          </details>
+        </div>
+        <div class="error" role="alert"></div>
+        <div class="actions">
+          <button class="secondary" type="button" data-close>取消</button
+          ><button class="primary">保存设置</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="addDevice">
+      <form id="pair">
+        <div class="heading">
+          <h2>手动添加设备</h2>
+          <button type="button" class="square" data-close aria-label="关闭">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <label for="ip">对方设备地址</label>
+        <input
+          id="ip"
+          required
+          placeholder="例如 192.168.1.23"
+          maxlength="32"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p class="note">在对方轻传窗口的「本机设备」下查看地址。如果地址中带有端口号，请一起填写。</p>
+        <div class="error" role="alert"></div>
+        <div class="actions">
+          <button class="secondary" type="button" data-close>取消</button
+          ><button class="primary" id="connect">连接设备</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="incoming">
+      <div class="heading"><h2>收到文件请求</h2></div>
+      <p id="from"></p>
+      <div class="check"><span>请与发送方核对</span><b id="match"></b></div>
+      <div id="offered"></div>
+      <div class="note" id="saveTo"></div>
+      <div class="actions">
+        <button class="secondary" id="reject">拒绝</button
+        ><button class="primary" id="accept">接收</button>
+      </div>
+    </dialog>
+
+    <dialog id="pairWindow">
+      <div class="heading"><h2 id="pairTitle">配对设备</h2></div>
+      <p id="pairText"></p>
+      <div class="check"><span>请核对两端的数字</span><b id="pairCode"></b></div>
+      <label id="reverseWrap" hidden>
+        <input type="checkbox" id="reverseAccess">
+        <span id="reverseLabel">同时允许对方向我发送和下载</span>
+      </label>
+      <p class="note" id="pairHelp"></p>
+      <div id="pairFolders"></div>
+      <div class="error" role="alert"></div>
+      <div class="actions">
+        <button class="secondary" id="denyPair">取消</button
+        ><button class="primary" id="allowPair">信任并授权</button>
+      </div>
+    </dialog>
+    <dialog id="book">
+      <div class="heading">
+        <h2>信任设备</h2>
+        <button class="square" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <p class="note">授权目录同时允许对方下载已有文件和发送新文件。选择设备可修改或撤销授权。</p>
+      <div id="knownList"></div>
+      <p class="note" id="selfKey"></p>
+      <div class="actions"><button class="primary" id="newPair">配对当前设备</button></div>
+    </dialog>
+    <dialog id="editDevice">
+      <div class="heading">
+        <h2 id="editTitle">管理授权</h2>
+        <button class="square" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <p class="note" id="editHelp"></p>
+      <div id="editFolders"></div>
+      <div class="error" role="alert"></div>
+      <div class="actions">
+        <button class="text" id="forget">移除设备</button>
+        <div class="spacer"></div>
+        <button class="secondary" data-close>取消</button
+        ><button class="primary" id="saveAccess">保存</button>
+      </div>
+    </dialog>
+    <dialog id="destination">
+      <div class="heading">
+        <h2>选择对方的接收目录</h2>
+        <button class="square" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <div id="remoteSummary" class="row"></div>
+      <div class="breadcrumbs" id="crumbs"></div>
+      <div id="subfolders"></div>
+      <div class="error" role="alert"></div>
+      <p class="note" id="destHint"></p>
+      <div class="actions">
+        <button class="secondary" data-close>取消</button
+        ><button class="primary" id="sendHere" disabled><i data-icon="send"></i>发送到这里</button>
+      </div>
+    </dialog>
+    <dialog id="pullDialog">
+      <div class="heading">
+        <h2>接收文件</h2>
+        <span class="tag ellipsis" id="pullPeer"></span>
+        <div class="spacer"></div>
+        <button class="square" id="pullRefresh" title="刷新目录" aria-label="刷新目录"><i data-icon="refresh"></i></button>
+        <button class="square" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <div class="breadcrumbs" id="pullPath"></div>
+      <div class="pull-panel">
+        <div class="row pull-tools" id="pullTools" hidden>
+          <label><input type="checkbox" id="pullAll">全选</label>
+          <span class="spacer"></span>
+          <span id="pullCount"></span>
+        </div>
+        <div id="pullList"></div>
+      </div>
+      <p class="note" id="pullHint"></p>
+      <div class="row save-pull">
+        <span>保存到</span>
+        <span class="ellipsis" id="pullFolder"></span>
+        <button id="pullBrowse" class="text"><i data-icon="folder"></i>更改</button>
+      </div>
+      <div class="error" role="alert"></div>
+      <div class="actions">
+        <span id="pullTotal" class="subtle"></span>
+        <div class="spacer"></div>
+        <button class="secondary" data-close>取消</button>
+        <button class="primary" id="pullStart" disabled><i data-icon="download"></i><span>下载</span></button>
+      </div>
+    </dialog>
+    <dialog id="detail">
+      <div class="heading">
+        <h2>传输详情</h2>
+        <button class="square" data-close aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <div id="detailBody"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

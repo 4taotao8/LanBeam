@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7faff">
+  <title>轻传 LanBeam · Windows 与 Ubuntu 局域网文件互传</title>
+  <meta name="description" content="轻传让局域网里的 Windows 和 Ubuntu 电脑直接传文件和文件夹。自动发现附近设备，支持双向配对、从对方下载、实时进度、托盘和开机自启。">
+  <link rel="canonical" href="https://4taotao8.github.io/LanBeam/">
+  <meta property="og:title" content="轻传 LanBeam · 局域网文件互传">
+  <meta property="og:description" content="在 Windows 和 Ubuntu 之间直接发送和下载文件夹，保留目录结构。">
+  <meta property="og:image" content="https://4taotao8.github.io/LanBeam/preview.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 0a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.61-2.66-.31-5.46-1.34-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18a4.62 4.62 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.23v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/>
+    </symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="主导航">
+      <a href="#top" class="brand"><img src="icon.svg" alt="" width="38" height="38">轻传 <span>LanBeam</span></a>
+      <a href="#features" class="wide">主要功能</a>
+      <a href="#guide">快速上手</a>
+      <a href="#faq" class="wide">常见问题</a>
+      <a href="https://github.com/4taotao8/LanBeam" class="repo"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="downloads">
+      <div class="wrap split">
+        <div class="intro">
+          <a class="version" href="https://github.com/4taotao8/LanBeam/releases/tag/v2.3.0"><span>v2.3</span> 新增系统托盘与开机自启 <b aria-hidden="true">›</b></a>
+          <h1>两台电脑，<br><em>文件直接传。</em></h1>
+          <p>在同一局域网内，打开轻传就能发现附近的电脑。<br class="desktop">拖入文件或整个文件夹，无需打包，也不用上传云端。</p>
+          <div class="downloads">
+            <a class="win" href="https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/LanBeam-Windows-x64.exe" download aria-label="下载 Windows x64 可执行文件">
+              <svg class="os" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M1 1h10.3v10.3H1zm11.7 0H23v10.3H12.7zM1 12.7h10.3V23H1zm11.7 0H23V23H12.7z"/></svg>
+              <span>Windows<small>10 / 11 · x64 · .exe</small></span>
+              <svg aria-hidden="true"><use href="#download"/></svg>
+            </a>
+            <a class="ubuntu" href="https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/LanBeam-Ubuntu-x64.tar.gz" download aria-label="下载 Ubuntu x64 压缩包">
+              <svg class="os" aria-hidden="true" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="16" stroke="none" fill="#e95720"/>
+                <g stroke="white" stroke-width="3">
+                  <path d="M9.6 12.1a7.5 7.5 0 0 1 8.3-3.4M22.6 12.4a7.5 7.5 0 0 1 0 7.2M17.9 23.3a7.5 7.5 0 0 1-8.3-3.4"/>
+                </g>
+                <g fill="white" stroke="none"><circle cx="7.2" cy="16" r="2.45"/><circle cx="20.4" cy="8.4" r="2.45"/><circle cx="20.4" cy="23.6" r="2.45"/></g>
+              </svg>
+              <span>Ubuntu<small>22.04+ · x64 · .tar.gz</small></span>
+              <svg aria-hidden="true"><use href="#download"/></svg>
+            </a>
+          </div>
+          <div class="more"><a href="https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/LanBeam-Windows-x64.zip">Windows 压缩包</a><i></i><a href="https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/SHA256SUMS.txt">SHA-256 校验</a></div>
+        </div>
+        <figure>
+          <svg viewBox="0 0 750 200" class="flight" aria-hidden="true">
+            <path d="M21 183C85 24 190 85 271 85S379 24 334 29s-37 96 127 33C559 25 632 41 679 29" fill="none" stroke="#86acfb" stroke-linecap="round" stroke-width="2" stroke-dasharray="5 8"/>
+            <g transform="translate(671 12) rotate(-17)">
+              <path d="m0 3 62 14-60 24 11-21z" fill="#386cf5"/>
+              <path d="m2 41 11-21 49-3-42 9z" fill="#a8ccff"/>
+              <path d="m2 41 18-15 8 4z" fill="#679aff"/>
+            </g>
+          </svg>
+          <a class="screen" href="preview.png" aria-label="查看轻传传输界面大图">
+            <img src="preview.png" width="1515" height="1215" alt="轻传界面示例，Ubuntu 笔记本向 Windows 工作站发送视频，同时显示进度、速度和预计剩余时间">
+          </a>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap features" id="features" aria-label="主要功能">
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM12 15l5-6M7 12h.2M9 8h.2M13 7h.2"/><circle cx="12" cy="15" r="1.5"/></svg>
+        <h2>看得见的进度</h2>
+        <p>实时查看速度、进度和预计剩余时间。传完后，点击文件夹图标就能找到文件。</p>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5m6 5H4m5-5-5 5 5 5"/></svg>
+        <h2>双向传输，一次配对</h2>
+        <p>双方各自选择共享目录。之后可以直接发送，也可以主动下载，更换 IP 后依然能认出对方。</p>
+      </article>
+      <article>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5.4V12c0 5.4 6 9 8.5 10 2.5-1 8.5-4.6 8.5-10V5.4L12 2Zm-4 10 3 3 5-6"/></svg>
+        <h2>加密直连，逐个校验</h2>
+        <p>文件清单和内容通过 TLS 1.3 在两台电脑间传输。每个文件通过 SHA-256 校验后才会保存。</p>
+      </article>
+    </section>
+    <section class="guide" id="guide">
+      <div class="wrap split">
+        <div>
+          <h2>第一次用轻传</h2>
+          <ol>
+            <li>
+              <h3>两台电脑分别打开轻传</h3>
+              <p>Windows 双击运行 .exe。Ubuntu 解压后双击运行，若无法启动，在文件属性里勾选「允许作为程序执行文件」。</p>
+            </li>
+            <li>
+              <h3>选中附近设备，拖入文件</h3>
+              <p>两端连入同一个可互通的局域网。在发送端选中对方，拖入文件或文件夹，点击「发送」。双方核对六位码后，由对方确认接收。</p>
+            </li>
+            <li>
+              <h3>常用电脑可以配对</h3>
+              <p>点击「配对设备」，核对六位码并选择共享目录。下次可以指定对方的保存位置，或在「接收文件」里点「从对方下载」。</p>
+            </li>
+          </ol>
+          <a class="manual" href="https://github.com/4taotao8/LanBeam/blob/main/使用说明.md">阅读完整使用说明 <svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <figure>
+          <a href="download.png" aria-label="查看从对方下载的界面大图"><img src="download.png" width="855" height="771" alt="在接收文件窗口中同时选中一个文件夹和一份 PDF 文档，下载到本机" loading="lazy"></a>
+          <figcaption>对方已授权时，可以直接选择文件和文件夹下载。</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap faq" id="faq">
+      <h2>常见问题</h2>
+      <div>
+        <details>
+          <summary>两台电脑连着同一个 Wi-Fi，为什么找不到对方？</summary>
+          <p>先确认两端都已打开轻传。点击「手动添加设备」，输入对方界面上显示的本机地址和端口。自动发现使用 UDP 47832，传输默认使用 TCP 47832，请检查专用网络的防火墙设置。</p>
+          <p>校园网和访客 Wi-Fi 可能会隔离设备。轻传 2.3 只支持局域网直连，暂不支持公网中继或内网穿透。</p>
+        </details>
+        <details>
+          <summary>配对后，对方能访问哪些文件？</summary>
+          <p>授权后，对方无需逐次确认即可在你开放的目录内新增文件、浏览并下载已有的普通文件。发送和下载共用授权，不能通过轻传覆盖或删除已有文件。建议只开放专用共享文件夹。</p>
+          <p>在「信任设备」中可以随时调整或撤销授权。从 2.1 或更早版本升级前，请先检查原有授权，特别是整盘或主目录。</p>
+        </details>
+        <details>
+          <summary>最小化后还可以传输吗？</summary>
+          <p>可以。在轻传窗口点击托盘按钮后，仍可继续传输和处理已授权的请求。Windows 在右下角通知区域恢复，Ubuntu 在支持 AppIndicator 的桌面右上角恢复。首次配对和普通接收仍需打开窗口确认。</p>
+          <p>开机自动启动默认关闭，可在「设置」中开启并保存。退出轻传会停止传输。</p>
+        </details>
+        <details>
+          <summary>如何确认下载的程序完整？</summary>
+          <p>下载 <a href="https://github.com/4taotao8/LanBeam/releases/download/v2.3.0/SHA256SUMS.txt">SHA-256 校验清单</a>。在下载目录打开终端，根据系统执行对应命令，将结果与清单中同名文件的数值逐位核对。Windows 程序未进行商业代码签名，系统可能提示发布者未知。</p>
+          <code>Get-FileHash .\LanBeam-Windows-x64.exe -Algorithm SHA256</code>
+          <code>sha256sum LanBeam-Ubuntu-x64.tar.gz</code>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="icon.svg" alt="" width="30" height="30">轻传 <span>LanBeam</span></a>
+      <a href="#downloads">返回下载</a>
+      <a href="https://github.com/4taotao8/LanBeam/releases">全部版本</a>
+      <a href="https://github.com/4taotao8/LanBeam/blob/main/使用说明.md">使用说明</a>
+      <a href="https://github.com/4taotao8/LanBeam/issues">反馈问题</a>
+    </div>
+  </footer>
+</body>
+</html>

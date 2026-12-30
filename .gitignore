@@ -1,0 +1,16 @@
+.tools/
+dist/
+*.syso
+/lanbeam
+*.exe
+
+# 本机配置、设备身份及开发环境
+*.pem
+*.key
+settings.json
+trusted.json
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
